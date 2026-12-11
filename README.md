@@ -1,20 +1,30 @@
-# Amirhosein Memarian — Portfolio
+### Hi there 👋, I’m Amirhosein Memarian
 
-A single-file portfolio (`index.html`). No build step and no dependencies.
+**Senior iOS Developer**
 
-## Publish on GitHub Pages
+I’m an iOS Developer with 7+ years of experience 📱, passionate about building clean, scalable, and high-performance applications. I work mainly with Swift and UIKit, using modern architectures like MVVM and Coordinator to create maintainable codebases ⚙️. I’ve developed end-to-end features, integrated APIs and payment systems 💳, and focused on delivering smooth, user-friendly experiences ✨. I’m always learning and refining my skills to build better products 🚀
 
-1. On GitHub, create a **public** repository named `YOUR-USERNAME.github.io`.
-2. Upload `index.html`, `README.md` and the `images` folder to the root of the `main` branch.
-3. Open **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
-4. After a minute or two the site is live at `https://YOUR-USERNAME.github.io`.
+### 🌐 [View my portfolio →](https://amirhoseinmrn.github.io/amirhoseinmrn/)
 
-## Edit the content
+## 🛠 Tech
 
-Everything is plain HTML in `index.html`: apps are in the `work` section, companies in the `experience` section.
+`Swift` `UIKit` `SwiftUI` `Combine` `Swift Concurrency` `Core Data` `MVVM` `Coordinator` `XCTest`
 
-App icons and product logos load from Apple's and Ayan's servers. If a link stops working, save a copy in an `images/` folder and update the address.
+## 💼 Experience
 
-## Preview locally
+| Company | Role | Work |
+| --- | --- | --- |
+| [Ayan Co.](https://ayanco.com/en/) | iOS Developer | [Ghabzino](https://ghabzino.com/), [Pishkhan24](https://pishkhan24.com/) |
+| [Edgecom Energy](https://edgecom.ai/) | iOS Developer | [Edgecom iOS app](https://apps.apple.com/ca/app/edgecom/id1553780751) |
+| [uTrack Energy](https://utrack.energy/) | iOS Developer | [uTrack Energy iOS app](https://apps.apple.com/ca/app/utrack-energy/id6449624011) |
 
-Open `index.html` in a browser.
+## 🎓 Education
+
+- **Master’s degree, Computer Network Engineering**, University of Mazandaran
+- **Bachelor’s degree, Computer Engineering**, Malayer University
+
+## 📫 Contact
+
+- ✉️ [amirhoseinmrn1@gmail.com](mailto:amirhoseinmrn1@gmail.com)
+- 💬 [Telegram](https://t.me/amirhoseinmrn)
+- 💼 [LinkedIn](https://linkedin.com/in/amirhoseinmrn)

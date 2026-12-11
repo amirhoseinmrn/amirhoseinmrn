@@ -171,6 +171,30 @@ h3{font-size:1.22rem;letter-spacing:-.015em;margin-bottom:8px}
 .degree{font:600 .76rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
 .education h4{font-size:1.12rem;letter-spacing:-.015em;line-height:1.35;margin:2px 0}
 
+/* recommendations */
+.recs{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.card.rec{grid-column:auto;display:flex;flex-direction:column;padding:clamp(24px,3.4vw,40px)}
+.rec::before{content:"“";font:800 5rem/.8 Georgia,serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;height:48px;display:block;margin-bottom:8px}
+.rec .rec-lead{color:var(--text);font-size:clamp(1.2rem,2vw,1.45rem);font-weight:700;letter-spacing:-.02em;line-height:1.35;margin-bottom:12px}
+.rec .tags{margin:20px 0 26px}
+.rec-full{position:relative;z-index:1;margin-top:16px}
+.rec-full summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:600;font-size:.94rem;color:var(--blue)}
+.rec-full summary::-webkit-details-marker{display:none}
+.rec-full summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.rec-full[open] summary::after{transform:translateY(1px) rotate(225deg)}
+.rec-full .close-label,.rec-full[open] .open-label{display:none}
+.rec-full[open] .close-label{display:inline}
+.rec-full blockquote{margin-top:16px;padding-left:16px;border-left:2px solid var(--line);display:grid;gap:12px}
+.card .rec-context{margin-top:14px;font-size:.82rem}
+.rec:has(.rec-full[open]) .rec-sum{display:none}
+.rec-by{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:22px;border-top:1px solid var(--line)}
+.rec-face{position:relative;overflow:hidden;width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(150deg,var(--c1),var(--c2))}
+.rec-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rec-by strong{display:block;line-height:1.35}
+.rec-by div span{display:block;font-size:.84rem;color:var(--muted)}
+.rec-note{margin-top:18px;color:var(--muted);font-size:.9rem}
+.rec-note .more{margin:0}
+
 /* LinkedIn profile card */
 .linkedin{margin-top:18px;display:flex;align-items:center;gap:22px;padding:26px 28px;border-radius:var(--radius);border:1px solid rgba(10,102,194,.55);background:linear-gradient(110deg,rgba(10,102,194,.38),rgba(10,102,194,.08) 60%,var(--surface));transition:translate .3s,box-shadow .3s,border-color .3s}
 .linkedin:hover{translate:0 -4px;border-color:#3b8fd9;box-shadow:0 24px 50px -24px rgba(10,102,194,.9)}
@@ -224,9 +248,10 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding
   .steps{grid-template-columns:1fr 1fr;row-gap:36px}
   .features{grid-template-columns:1fr}
   .education{grid-template-columns:1fr}
+  .recs{grid-template-columns:1fr}
   .companies{grid-template-columns:1fr}
 }
-@media (max-width:860px){
+@media (max-width:999px){
   nav{display:flex;justify-content:space-between}
   .links{display:none}
 }
@@ -275,10 +300,11 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding
     <div class="links">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
+      <a href="#recommendations">Recommendations</a>
       <a href="#expertise">Expertise</a>
       <a href="#contact">Contact</a>
     </div>
-    <a class="btn primary small" href="mailto:amirhoseinmrn1@gmail.com">Hire me</a>
+    <a class="btn primary small" href="#contact">Hire me</a>
   </nav>
 </header>
 
@@ -415,6 +441,50 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding
       <span class="li-text"><strong>Amirhosein Memarian</strong><span>Experience and recommendations on LinkedIn</span><span>linkedin.com/in/amirhoseinmrn</span></span>
       <span class="btn li">View profile →</span>
     </a>
+  </section>
+
+  <section id="recommendations" class="wrap">
+    <p class="eyebrow reveal">Recommendations</p>
+    <h2 class="reveal">What colleagues <span class="grad-text">say.</span></h2>
+    <div class="recs">
+      <article class="card rec reveal">
+        <p class="rec-lead">A standout on the team.</p>
+        <p class="rec-sum">Mehdi highlights quick adaptation, deep iOS knowledge, attention to detail and reliable delivery on deadlines, along with a kind, collaborative attitude.</p>
+        <details class="rec-full">
+          <summary><span class="open-label">Read full recommendation</span><span class="close-label">Show less</span></summary>
+          <blockquote>
+            <p>Working with Amir as an iOS Developer was a rewarding experience. He quickly proved himself as a standout in our team, showcasing not only his swift adaptability but also an in-depth understanding of iOS development. Amir's ability to quickly absorb and implement complex concepts was nothing short of impressive, making a significant impact on our projects.</p>
+            <p>Amir's technical acumen, however, is just one aspect of his professional excellence. His commitment to quality, punctuality, and meticulous attention to detail set him apart. He consistently produced top-tier work, meeting deadlines with ease and contributing substantially to our success.</p>
+            <p>Equally noteworthy is Amir's character. His respectful and kind demeanor, combined with a natural flair for collaboration, made him a cherished member of our team. He consistently nurtured a positive and supportive work environment, making every team interaction enjoyable and productive.</p>
+            <p>In essence, Amir embodies the ideal blend of technical expertise and personal integrity. His contributions extend beyond mere technical prowess, enriching the workplace with his positive attitude and collaborative spirit. Any organization would be fortunate to have Amir's skills and amiable personality.</p>
+          </blockquote>
+          <p class="rec-context">November 2023 · Mehdi managed Amirhosein directly</p>
+        </details>
+        <ul class="tags"><li>iOS depth</li><li>Reliability</li><li>Teamwork</li></ul>
+        <div class="rec-by">
+          <span class="rec-face" style="--c1:#ff8a4c;--c2:#f4528a" aria-hidden="true">MP<img src="images/mehdi.jpg" alt="" width="56" height="56" onerror="this.remove()"></span>
+          <div><strong>Mehdi Parvizi, PhD, P.Eng</strong><span>Co-Founder &amp; CTO at Edgecom Energy</span></div>
+        </div>
+      </article>
+      <article class="card rec reveal">
+        <p class="rec-lead">“A true software engineer who prioritizes results and quality.”</p>
+        <p class="rec-sum">Naser describes a self-managed, quick-learning colleague who took an iOS client from design in Figma through to its App Store release.</p>
+        <details class="rec-full">
+          <summary><span class="open-label">Read full recommendation</span><span class="close-label">Show less</span></summary>
+          <blockquote>
+            <p>Amirhosein is not just an iOS Developer; he is a true software engineer who prioritizes results and quality. He is an active learner and a self-managed colleague who quickly grasps requirements and consistently delivers impressive results.</p>
+            <p>During our collaboration on an iOS client for our app, Amirhosein demonstrated his skills from the initial design phase in Figma to the final implementation and publishing on the App Store. His dedication and expertise greatly contributed to the project's success.</p>
+          </blockquote>
+          <p class="rec-context">October 2023 · Naser was senior to Amirhosein</p>
+        </details>
+        <ul class="tags"><li>Ownership</li><li>Figma to App Store</li><li>Quality</li></ul>
+        <div class="rec-by">
+          <span class="rec-face" style="--c1:#8b5cf6;--c2:#3ea6ff" aria-hidden="true">NM<img src="images/naser.jpg" alt="" width="56" height="56" onerror="this.remove()"></span>
+          <div><strong>Naser Mirzaei</strong><span>Senior Technical Lead at HCLTech</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="rec-note reveal">From recommendations on LinkedIn. <a class="more" href="https://linkedin.com/in/amirhoseinmrn" target="_blank" rel="noopener">View on LinkedIn →</a></p>
   </section>
 
   <section id="expertise" class="wrap">

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amirhosein Memarian — Senior iOS Developer</title>
+<meta name="description" content="Amirhosein Memarian, Senior iOS Developer. Swift, SwiftUI and UIKit apps that feel native, fast and carefully made.">
+<meta property="og:title" content="Amirhosein Memarian — Senior iOS Developer">
+<meta property="og:description" content="Swift, SwiftUI and UIKit apps that feel native, fast and carefully made.">
+<meta property="og:type" content="website">
+<link rel="preload" as="image" href="images/amirhosein.jpg">
+<meta name="theme-color" content="#07080d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23ff8a4c'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='-apple-system,Arial' font-size='27' font-weight='700' text-anchor='middle' fill='white'%3EAM%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --bg:#07080d; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.1); --text:#f4f5f8; --muted:#9ea3b5;
+  --orange:#ff8a4c; --pink:#f4528a; --violet:#8b5cf6; --blue:#3ea6ff; --green:#34d399;
+  --grad:linear-gradient(100deg,var(--orange),var(--pink) 45%,var(--violet));
+  --radius:24px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* background */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 70%)}
+.orb{position:absolute;width:55vmax;height:55vmax;border-radius:50%;opacity:.28;animation:drift 18s ease-in-out infinite alternate}
+.orb.a{background:radial-gradient(circle,var(--violet),transparent 65%);top:-25vmax;right:-15vmax}
+.orb.b{background:radial-gradient(circle,var(--orange),transparent 65%);bottom:-30vmax;left:-22vmax;animation-delay:-7s}
+@keyframes drift{to{transform:translate3d(-6vmax,5vmax,0) scale(1.12)}}
+
+/* nav */
+header{position:sticky;top:12px;z-index:10;padding-top:env(safe-area-inset-top)}
+nav{margin-top:12px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(12,13,20,.7);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.logo{grid-column:1;justify-self:start;display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.mark{width:22px;height:26px;fill:currentColor;flex:none;margin-top:-3px}
+.links{grid-column:2;display:flex;gap:4px;font-size:.92rem;color:var(--muted)}
+.links a{padding:6px 12px;border-radius:999px;transition:color .2s,background .2s}
+.links a:hover,.links a.active{color:var(--text);background:var(--surface-2)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font:600 .98rem var(--font);border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:var(--surface-2)}
+.btn.primary{background:#f4f5f8;color:#0b0c12;border-color:transparent}
+.btn.primary:hover{box-shadow:0 14px 40px -12px rgba(244,82,138,.7)}
+nav .btn{grid-column:3;justify-self:end}
+.btn.small{padding:8px 18px;font-size:.9rem;white-space:nowrap}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:48px;min-height:calc(100svh - 80px);padding-block:56px 72px}
+.avatar{width:96px;height:96px;border-radius:50%;padding:3px;background:var(--grad);box-shadow:0 20px 44px -18px var(--pink)}
+.avatar span{display:block;width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);overflow:hidden;isolation:isolate}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.45);transform-origin:53% 36%}
+.intro{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-content:center;grid-template-areas:"avatar pill" "avatar role" "name name" "lead lead" "actions actions" "facts facts"}
+.avatar{grid-area:avatar;align-self:center}
+.intro .pill{grid-area:pill;justify-self:start;align-self:end;margin-bottom:6px}
+.intro .role{grid-area:role;align-self:start}
+.intro h1{grid-area:name;margin:30px 0 0}
+.intro .lead{grid-area:lead}
+.intro .actions{grid-area:actions}
+.facts{grid-area:facts;display:flex;flex-wrap:wrap;list-style:none;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);row-gap:18px}
+.facts li{padding-right:28px;margin-right:28px;border-right:1px solid var(--line)}
+.facts li:last-child{padding:0;margin:0;border:0}
+.facts strong{display:block;font-size:1.35rem;letter-spacing:-.02em;line-height:1.3}
+.facts span{font-size:.86rem;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.86rem;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}100%{box-shadow:0 0 0 10px rgba(52,211,153,0)}}
+h1{font-size:clamp(2.7rem,7.2vw,5.4rem);line-height:1.02;letter-spacing:-.045em;margin:24px 0 8px;font-weight:800}
+.role{font-size:clamp(1.35rem,3vw,2rem);font-weight:700;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:clamp(1rem,1.5vw,1.15rem);max-width:34em;margin:18px 0 32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* phone */
+.stage{position:relative;display:flex;justify-content:center;perspective:1200px;text-align:left}
+.phone{position:relative;width:min(290px,76vw);aspect-ratio:9/19.3;border-radius:50px;padding:10px;background:linear-gradient(145deg,#4a4d5c,#14151c 30%,#14151c 70%,#3a3d4b);box-shadow:0 50px 90px -30px rgba(0,0,0,.8),0 0 90px -20px rgba(139,92,246,.5);animation:float 6s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes float{50%{translate:0 -14px}}
+.screen{height:100%;border-radius:41px;overflow:hidden;background:linear-gradient(170deg,#1a1230,#0b0c14 55%);padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.island{width:84px;height:24px;border-radius:20px;background:#000;margin:-2px auto 4px;flex:none}
+.app-head small{display:block;color:var(--muted);font-size:.7rem}
+.app-head strong{font-size:1.25rem;letter-spacing:-.02em}
+.widget{border-radius:22px;padding:14px;background:var(--grad);flex:none}
+.widget small{font-size:.68rem;opacity:.85}
+.widget b{display:block;font-size:1.05rem;line-height:1.3}
+.bars{display:flex;align-items:flex-end;gap:6px;height:44px;margin-top:10px}
+.bars i{flex:1;border-radius:4px;background:rgba(255,255,255,.85);height:var(--h);transform-origin:bottom;animation:grow 2.8s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes grow{from{transform:scaleY(.45)}}
+.code{flex:1;min-height:0;border-radius:18px;border:1px solid var(--line);background:rgba(0,0,0,.35);padding:12px;font:.64rem/1.75 var(--mono);white-space:pre;overflow:hidden;color:#d7d9e4}
+.code .k{color:#ff7ab2}.code .t{color:#5dd8ff}.code .s{color:#ff9d6e}
+.caret{display:inline-block;width:6px;height:11px;background:var(--text);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tabs{display:flex;justify-content:space-around;padding:10px;border-radius:999px;background:var(--surface-2);flex:none}
+.tabs i{width:18px;height:18px;border-radius:6px;background:var(--muted);opacity:.45}
+.tabs i:first-child{background:var(--orange);opacity:1}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:18px;border:1px solid var(--line);background:rgba(20,21,32,.75);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:.82rem;font-weight:600;box-shadow:0 20px 40px -20px #000;animation:float 5s ease-in-out infinite}
+.chip span{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:1rem}
+.chip.one{top:16%;left:0;animation-delay:-1.5s}
+.chip.two{bottom:18%;right:0;animation-delay:-3s}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding-block:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;width:max-content;animation:scroll 32s linear infinite}
+.track ul{display:flex;list-style:none;gap:48px;padding-right:48px;font-weight:600;color:var(--muted);white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding-block:clamp(72px,10vw,120px);scroll-margin-top:60px}
+.eyebrow{font:600 .8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+h2{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.1;letter-spacing:-.035em;margin:10px 0 44px;max-width:16em}
+h3{font-size:1.22rem;letter-spacing:-.015em;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{position:relative;grid-column:span 2;padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);overflow:hidden;transition:border-color .3s,translate .3s}
+.card.wide{grid-column:span 3}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(139,92,246,.18),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{translate:0 -4px;border-color:rgba(255,255,255,.22)}
+.card:hover::after{opacity:1}
+.card p{color:var(--muted);font-size:.96rem}
+.icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:22px;background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:0 10px 26px -10px var(--c1)}
+.icon svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:20px}
+.tags li{font-size:.78rem;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+/* featured work */
+.features{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card.feature{grid-column:auto;padding:0;border-radius:32px;display:flex;flex-direction:column}
+.art{height:200px;border-bottom:1px solid var(--line);flex:none}
+.art svg{display:block;width:100%;height:100%}
+.edgecom .art{background:linear-gradient(160deg,rgba(62,166,255,.26),rgba(52,211,153,.06))}
+.utrack .art{background:linear-gradient(200deg,rgba(139,92,246,.32),rgba(244,82,138,.08))}
+.info{padding:0 clamp(22px,3vw,36px) clamp(26px,3vw,36px);display:flex;flex-direction:column;flex:1}
+.app-icon{width:76px;height:76px;border-radius:18px;display:block;margin:-38px 0 20px;position:relative;box-shadow:0 18px 36px -16px #000;background:#151722}
+.feature h3{font-size:clamp(1.6rem,2.6vw,2rem);letter-spacing:-.03em;line-height:1.15;margin-bottom:4px}
+.built{font-weight:600;color:var(--orange);margin-bottom:12px;font-size:.95rem}
+.feature .card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:26px;position:relative;z-index:1}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s ease .3s}
+.in .draw{stroke-dashoffset:0}
+.ping{animation:ping 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ping{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(2.6)}}
+.meter{transform-box:fill-box;transform-origin:bottom;animation:grow 2.8s ease-in-out infinite alternate}
+
+/* experience */
+.companies{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.companies .card{grid-column:auto}
+.companies .card.main-co{grid-column:1/-1}
+.co-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.co-head h3{margin:0}
+.co-name{display:flex;align-items:center;gap:14px}
+.co-name img{width:52px;height:52px;border-radius:13px;box-shadow:0 12px 24px -12px #000}
+.badge{font-size:.76rem;font-weight:600;padding:3px 11px;border-radius:999px;background:rgba(52,211,153,.14);color:var(--green)}
+.more{display:inline-block;margin-top:18px;font-weight:600;color:var(--blue);position:relative;z-index:1}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.product{display:block;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--surface);position:relative;z-index:1;transition:background .25s,border-color .25s}
+.product:hover{background:var(--surface-2);border-color:rgba(255,255,255,.22)}
+.product strong{display:block;font-size:1.05rem;margin-bottom:4px}
+.product{display:flex;gap:16px;align-items:flex-start}
+.product img{width:72px;height:72px;flex:none;border-radius:18px;object-fit:contain;box-shadow:0 14px 28px -14px #000}
+.product em{display:block;font-style:normal;font-weight:600;font-size:.9rem;color:var(--blue);margin-top:8px}
+.product span{color:var(--muted);font-size:.92rem}
+.sub-title{font-size:1.5rem;letter-spacing:-.025em;margin:64px 0 20px}
+.education{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.education .card{grid-column:auto;display:flex;gap:18px;align-items:flex-start}
+.education .icon{margin:0;flex:none}
+.degree{font:600 .76rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+.education h4{font-size:1.12rem;letter-spacing:-.015em;line-height:1.35;margin:2px 0}
+
+/* LinkedIn profile card */
+.linkedin{margin-top:18px;display:flex;align-items:center;gap:22px;padding:26px 28px;border-radius:var(--radius);border:1px solid rgba(10,102,194,.55);background:linear-gradient(110deg,rgba(10,102,194,.38),rgba(10,102,194,.08) 60%,var(--surface));transition:translate .3s,box-shadow .3s,border-color .3s}
+.linkedin:hover{translate:0 -4px;border-color:#3b8fd9;box-shadow:0 24px 50px -24px rgba(10,102,194,.9)}
+.li-logo{width:64px;height:64px;flex:none;border-radius:16px;background:#0a66c2;display:grid;place-items:center}
+.li-logo svg{width:34px;height:34px;fill:#fff}
+.li-text{flex:1;min-width:0}
+.li-text strong{display:block;font-size:1.2rem;letter-spacing:-.015em}
+.li-text span{display:block;color:var(--muted);font-size:.93rem;overflow-wrap:anywhere}
+.btn.li{background:#0a66c2;border-color:transparent;color:#fff;white-space:nowrap}
+.btn.li:hover,.linkedin:hover .btn.li{background:#1275d8}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:22px;position:relative}
+.steps li::before{content:"";position:absolute;top:-1px;left:0;height:2px;width:0;background:var(--grad);transition:width 1s .2s}
+.steps li.in::before{width:100%}
+.steps li::after{content:"0" counter(s);display:block;order:-1;position:absolute;right:0;top:18px;font:600 .8rem var(--mono);color:var(--muted)}
+.steps p{color:var(--muted);font-size:.95rem}
+
+/* contact */
+.contact{position:relative;text-align:center;padding:clamp(48px,8vw,96px) 24px;border-radius:36px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 120%,rgba(244,82,138,.28),transparent 60%),radial-gradient(ellipse at 15% -10%,rgba(139,92,246,.25),transparent 55%),var(--surface);overflow:hidden}
+.contact h2{margin-inline:auto;margin-bottom:16px}
+.contact p{color:var(--muted);max-width:32em;margin:0 auto 32px}
+.email{display:inline-block;font-size:clamp(1.05rem,3.6vw,1.9rem);font-weight:700;letter-spacing:-.02em;margin-bottom:28px;overflow-wrap:anywhere;border-bottom:2px solid var(--line);transition:border-color .2s}
+.email:hover{border-color:var(--pink)}
+.contact .actions{justify-content:center}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn.telegram{background:#229ed9;border-color:transparent;color:#fff}
+.btn.telegram:hover{background:#1b8cc2}
+.socials{display:flex;gap:18px}
+.socials a:hover{color:var(--text)}
+footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding-block:32px calc(32px + env(safe-area-inset-bottom));font-size:.86rem;color:var(--muted)}
+
+/* scroll reveal */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),translate .3s,border-color .3s}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center;min-height:0;padding-top:48px}
+  .intro{grid-template-columns:1fr;justify-items:center;grid-template-areas:"avatar" "pill" "name" "role" "lead" "actions" "facts"}
+  .avatar{width:112px;height:112px;margin-bottom:22px}
+  .intro .pill{justify-self:center;margin:0}
+  .intro h1{margin:24px 0 8px}
+  .intro .actions{justify-self:stretch}
+  .facts{justify-content:center}
+  .lead{margin-inline:auto}
+  .actions{justify-content:center}
+  .stage{max-width:440px;width:100%;margin-inline:auto}
+  .card,.card.wide{grid-column:span 3}
+  .grid .card:last-child{grid-column:span 6}
+  .steps{grid-template-columns:1fr 1fr;row-gap:36px}
+  .features{grid-template-columns:1fr}
+  .education{grid-template-columns:1fr}
+  .companies{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  nav{display:flex;justify-content:space-between}
+  .links{display:none}
+}
+@media (max-width:640px){
+  .logo{font-size:.92rem}
+  .card,.card.wide,.grid .card:last-child{grid-column:span 6}
+  .steps{grid-template-columns:1fr}
+  .facts{justify-self:stretch;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+  .facts li{padding:0 4px;margin:0}
+  .facts li:last-child{padding:0 4px}
+  .facts strong{font-size:.95rem;white-space:nowrap}
+  .facts span{display:block;font-size:.74rem;line-height:1.4}
+  .products{grid-template-columns:1fr}
+  .art{height:160px}
+  .linkedin{flex-direction:column;text-align:center;padding:26px 20px}
+  .linkedin .btn{align-self:stretch}
+  .hero .btn{flex:1 1 100%}
+  .chip{font-size:.74rem}
+  .chip.one{left:-6px}.chip.two{right:-6px}
+  footer{justify-content:center;text-align:center}
+}
+@media (max-width:400px){
+  .product{flex-direction:column}
+  .logo{font-size:.84rem;gap:8px}
+  nav{padding-inline:12px}
+  nav .btn.small{padding:7px 13px}
+}
+@media (max-width:340px){
+  nav{gap:6px}
+  .logo{font-size:.78rem}
+  nav .btn.small{padding:7px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div></div>
+
+<header class="wrap">
+  <nav aria-label="Main">
+    <a class="logo" href="#top"><svg class="mark" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.800-18.800-26.900-47.200-41.700-84.700-44.6-35.500-2.800-74.300 20.7-88.500 20.7-15 0-49.400-19.700-76.400-19.700C63.300 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.200-.6 43-17.900 75.8-17.900 31.800 0 48.3 17.900 76.400 17.900 48.600-.7 90.4-82.500 102.6-119.3-65.2-30.700-61.700-90-61.700-91.900zm-56.600-164.200c27.3-32.4 24.8-61.9 24-72.500-24.100 1.4-52 16.4-67.900 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.100 2 49.9-11.400 69.5-34.3z"/></svg><span class="logo-name">Amirhosein Memarian</span></a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn primary small" href="mailto:amirhoseinmrn1@gmail.com">Hire me</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="intro">
+      <div class="avatar reveal"><span><img src="images/amirhosein.jpg" alt="Portrait of Amirhosein Memarian" width="640" height="640"></span></div>
+      <p class="pill reveal"><span class="dot"></span>Open to new opportunities</p>
+      <h1 class="reveal">Amirhosein<br>Memarian</h1>
+      <p class="role grad-text reveal">Senior iOS Developer</p>
+      <p class="lead reveal">iOS developer with 7+ years of experience building user-focused iPhone and iPad apps: fast, fluid and crafted down to the last detail with Swift, SwiftUI and UIKit.</p>
+      <div class="actions reveal">
+        <a class="btn primary" href="#contact">Let’s work together →</a>
+        <a class="btn" href="#work">See my apps</a>
+      </div>
+      <ul class="facts reveal">
+        <li><strong>7+ years</strong><span>iOS experience</span></li>
+        <li><strong>3 companies</strong><span>Ayan · Edgecom · uTrack</span></li>
+        <li><strong>Master’s</strong><span>Network engineering</span></li>
+      </ul>
+    </div>
+
+    <div class="stage reveal" aria-hidden="true">
+      <div class="phone" id="phone">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="app-head"><small>Hello, I’m</small><strong>Amirhosein 👋</strong></div>
+          <div class="widget">
+            <small>CRAFT</small><b>Smooth, native,<br>made to ship.</b>
+            <div class="bars">
+              <i style="--h:45%;--d:0s"></i><i style="--h:70%;--d:-.4s"></i><i style="--h:55%;--d:-.8s"></i><i style="--h:85%;--d:-1.2s"></i><i style="--h:65%;--d:-1.6s"></i><i style="--h:100%;--d:-2s"></i><i style="--h:80%;--d:-2.4s"></i>
+            </div>
+          </div>
+          <div class="code" id="code" aria-hidden="true"></div>
+          <div class="tabs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="chip one" aria-hidden="true"><span style="background:linear-gradient(150deg,#ff8a4c,#f4528a)">◆</span>Swift</div>
+      <div class="chip two" aria-hidden="true"><span style="background:linear-gradient(150deg,#3ea6ff,#8b5cf6)">✦</span>SwiftUI</div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Technologies">
+    <div class="track" id="track">
+      <ul>
+        <li>Swift</li><li>SwiftUI</li><li>UIKit</li><li>Combine</li><li>Swift Concurrency</li><li>Core Data</li><li>SwiftData</li><li>XCTest</li><li>MVVM</li><li>Clean Architecture</li><li>Xcode</li><li>Instruments</li><li>CI/CD</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="work" class="wrap">
+    <p class="eyebrow reveal">Featured work</p>
+    <h2 class="reveal">iOS apps for <span class="grad-text">energy companies.</span></h2>
+    <div class="features">
+      <article class="card feature edgecom reveal">
+        <div class="art"><svg viewBox="0 0 520 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M0 50H520M0 100H520M0 150H520" stroke="rgba(255,255,255,.08)" fill="none"/>
+            <path d="M0 78H520" stroke="#ff8a4c" stroke-width="1.5" stroke-dasharray="6 7" fill="none"/>
+            <path class="draw" pathLength="1" d="M0 150C40 146 60 128 95 126S150 96 185 80S235 38 270 44S315 118 360 122S420 108 450 90S500 82 520 66" stroke="#3ea6ff" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle class="ping" cx="262" cy="43" r="9" fill="#34d399"/><circle cx="262" cy="43" r="6" fill="#34d399"/>
+          </svg></div>
+        <div class="info">
+          <img class="app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/38/15/76/38157643-5e50-66ca-0263-cd1edde70dfd/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="Edgecom app icon" loading="lazy" width="76" height="76">
+          <h3>Edgecom Energy</h3>
+          <p class="built">iOS Developer</p>
+          <p>An energy technology company that helps commercial and industrial sites measure, predict and control their electricity use, and earn from demand response. It works across Canada and the U.S., with offices in Toronto, Montreal and Austin.</p>
+          <ul class="tags"><li>Demand response</li><li>Energy monitoring</li><li>Peak forecasting</li></ul>
+          <div class="card-actions">
+            <a class="btn primary small" href="https://edgecom.ai/" target="_blank" rel="noopener">edgecom.ai ↗</a>
+            <a class="btn small" href="https://apps.apple.com/ca/app/edgecom/id1553780751" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </div>
+      </article>
+      <article class="card feature utrack reveal">
+        <div class="art"><svg viewBox="0 0 520 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M0 170H520" stroke="rgba(255,255,255,.18)" fill="none"/>
+            <rect x="48" y="40" width="112" height="130" rx="10" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.2)"/>
+            <rect x="66" y="62" width="16" height="14" rx="3" fill="rgba(255,255,255,.18)"/><rect x="66" y="90" width="16" height="14" rx="3" fill="#ffd27a"/><rect x="66" y="118" width="16" height="14" rx="3" fill="rgba(255,255,255,.18)"/><rect x="66" y="146" width="16" height="14" rx="3" fill="rgba(255,255,255,.18)"/><rect x="96" y="62" width="16" height="14" rx="3" fill="rgba(255,255,255,.18)"/><rect x="96" y="90" width="16" height="14" rx="3" fill="#ffd27a"/><rect x="96" y="118" width="16" height="14" rx="3" fill="rgba(255,255,255,.18)"/><rect x="96" y="146" width="16" height="14" rx="3" fill="rgba(255,255,255,.18)"/><rect x="126" y="62" width="16" height="14" rx="3" fill="rgba(255,255,255,.18)"/><rect x="126" y="90" width="16" height="14" rx="3" fill="#ffd27a"/><rect x="126" y="118" width="16" height="14" rx="3" fill="rgba(255,255,255,.18)"/><rect x="126" y="146" width="16" height="14" rx="3" fill="rgba(255,255,255,.18)"/>
+            <path class="draw" pathLength="1" d="M160 120C190 120 200 150 240 150" stroke="#34d399" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <rect class="meter" x="250" y="118" width="22" height="52" rx="6" fill="#8b5cf6" style="animation-delay:-0.00s"/><rect class="meter" x="284" y="86" width="22" height="84" rx="6" fill="#8b5cf6" style="animation-delay:-0.35s"/><rect class="meter" x="318" y="104" width="22" height="66" rx="6" fill="#a77bf8" style="animation-delay:-0.70s"/><rect class="meter" x="352" y="66" width="22" height="104" rx="6" fill="#a77bf8" style="animation-delay:-1.05s"/><rect class="meter" x="386" y="92" width="22" height="78" rx="6" fill="#f4528a" style="animation-delay:-1.40s"/><rect class="meter" x="420" y="44" width="22" height="126" rx="6" fill="#f4528a" style="animation-delay:-1.75s"/><rect class="meter" x="454" y="76" width="22" height="94" rx="6" fill="#ff8a4c" style="animation-delay:-2.10s"/>
+          </svg></div>
+        <div class="info">
+          <img class="app-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/66/01/9d/66019d9c-6f53-6ebd-aa4b-cab4f632a807/AppIcon-0-0-1x_U007epad-0-1-sRGB-85-220.png/512x512bb.jpg" alt="uTrack Energy app icon" loading="lazy" width="76" height="76">
+          <h3>uTrack Energy</h3>
+          <p class="built">iOS Developer</p>
+          <p>A licensed submetering provider in Ontario serving residential, commercial and mixed-use buildings. Its billing platform gives residents clear, usage-based bills and visibility into what they consume and what it costs.</p>
+          <ul class="tags"><li>Submetering</li><li>Utility billing</li><li>Usage insights</li></ul>
+          <div class="card-actions">
+            <a class="btn primary small" href="https://utrack.energy/" target="_blank" rel="noopener">utrack.energy ↗</a>
+            <a class="btn small" href="https://apps.apple.com/ca/app/utrack-energy/id6449624011" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" class="wrap">
+    <p class="eyebrow reveal">Experience</p>
+    <h2 class="reveal">Companies I work with.</h2>
+    <div class="companies">
+      <article class="card main-co reveal">
+        <div class="co-head"><h3>Ayan Co.</h3><span class="badge">iOS Developer</span></div>
+        <p>Software products and fintech solutions for inquiry, payment and everyday services.</p>
+        <div class="products">
+          <a class="product" href="https://ghabzino.com/" target="_blank" rel="noopener"><img src="https://ghabzino.com/icons/pwa-icon-x192.png" alt="Ghabzino logo" width="72" height="72" loading="lazy"><div><strong>Ghabzino ↗</strong><span>Look up, manage and pay bills, vehicle and motorcycle tolls and debts, with saved payment history.</span><em>ghabzino.com</em></div></a>
+          <a class="product" href="https://pishkhan24.com/" target="_blank" rel="noopener"><img src="https://pishkhan24.com/icons/favicon-512x512.png" alt="Pishkhan24 logo" width="72" height="72" loading="lazy"><div><strong>Pishkhan24 ↗</strong><span>Citizen services online: insurance, vehicle, bills, mobile top-up, internet, banking and postal services.</span><em>pishkhan24.com</em></div></a>
+        </div>
+        <a class="more" href="https://ayanco.com/en/" target="_blank" rel="noopener">ayanco.com →</a>
+      </article>
+      <article class="card reveal">
+        <div class="co-head"><div class="co-name"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/38/15/76/38157643-5e50-66ca-0263-cd1edde70dfd/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="Edgecom Energy logo" width="52" height="52" loading="lazy"><h3>Edgecom Energy</h3></div><span class="badge">iOS Developer</span></div>
+        <p>Developed the iOS app for an energy management and demand response company.</p>
+        <a class="more" href="https://edgecom.ai/" target="_blank" rel="noopener">edgecom.ai →</a>
+      </article>
+      <article class="card reveal">
+        <div class="co-head"><div class="co-name"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/66/01/9d/66019d9c-6f53-6ebd-aa4b-cab4f632a807/AppIcon-0-0-1x_U007epad-0-1-sRGB-85-220.png/512x512bb.jpg" alt="uTrack Energy logo" width="52" height="52" loading="lazy"><h3>uTrack Energy</h3></div><span class="badge">iOS Developer</span></div>
+        <p>Developed the iOS app for utility consumption tracking and bill payment.</p>
+        <a class="more" href="https://utrack.energy/" target="_blank" rel="noopener">utrack.energy →</a>
+      </article>
+    </div>
+    <h3 class="sub-title reveal">Education</h3>
+    <div class="education">
+      <article class="card reveal">
+        <div class="icon" style="--c1:#8b5cf6;--c2:#3ea6ff"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.500V16c3.500 3 8.500 3 12 0v-4.500M22 9v6"/></svg></div>
+        <div><p class="degree">Master’s degree</p><h4>Computer Network Engineering</h4><p>University of Mazandaran</p></div>
+      </article>
+      <article class="card reveal">
+        <div class="icon" style="--c1:#ff8a4c;--c2:#f4528a"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.500V16c3.500 3 8.500 3 12 0v-4.500M22 9v6"/></svg></div>
+        <div><p class="degree">Bachelor’s degree</p><h4>Computer Engineering</h4><p>Malayer University</p></div>
+      </article>
+    </div>
+    <a class="linkedin reveal" href="https://linkedin.com/in/amirhoseinmrn" target="_blank" rel="noopener">
+      <span class="li-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.600h.05c.53-1 1.83-1.9 3.75-1.9 4 0 4.9 2.45 4.9 5.9V21h-4v-5c0-1.4 0-3.200-2-3.200s-2.350 1.500-2.350 3.100V21H9.5z"/></svg></span>
+      <span class="li-text"><strong>Amirhosein Memarian</strong><span>Experience and recommendations on LinkedIn</span><span>linkedin.com/in/amirhoseinmrn</span></span>
+      <span class="btn li">View profile →</span>
+    </a>
+  </section>
+
+  <section id="expertise" class="wrap">
+    <p class="eyebrow reveal">Expertise</p>
+    <h2 class="reveal">From first sketch to the <span class="grad-text">App Store.</span></h2>
+    <div class="grid">
+      <article class="card wide reveal">
+        <div class="icon" style="--c1:#ff8a4c;--c2:#f4528a"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5.5h3"/></svg></div>
+        <h3>Native iOS Development</h3>
+        <p>Modern Swift apps for iPhone and iPad, using SwiftUI for speed and UIKit where precise control matters.</p>
+        <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>UIKit</li></ul>
+      </article>
+      <article class="card wide reveal">
+        <div class="icon" style="--c1:#8b5cf6;--c2:#3ea6ff"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
+        <h3>App Architecture</h3>
+        <p>Modular, testable codebases that stay easy to change as the product and the team grow.</p>
+        <ul class="tags"><li>MVVM</li><li>Clean Architecture</li><li>Swift Packages</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="icon" style="--c1:#f4528a;--c2:#8b5cf6"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></div>
+        <h3>UI & Motion</h3>
+        <p>Interfaces that follow Apple’s Human Interface Guidelines, with animation, haptics and accessibility built in.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon" style="--c1:#34d399;--c2:#3ea6ff"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Performance & Quality</h3>
+        <p>Profiling with Instruments, solid test coverage and automated pipelines for confident releases.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon" style="--c1:#3ea6ff;--c2:#34d399"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.500 6 6M16 4.8a3.5 3.5 0 0 1 0 6.400M18 14.500c1.800.9 3 2.900 3 5.500"/></svg></div>
+        <h3>Team Leadership</h3>
+        <p>Code reviews, mentoring and clear technical decisions that help the whole team move faster.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="process" class="wrap">
+    <p class="eyebrow reveal">Process</p>
+    <h2 class="reveal">A simple way to build great apps.</h2>
+    <ol class="steps">
+      <li class="reveal"><h3>Discover</h3><p>Understand the users, the goals and the constraints before writing code.</p></li>
+      <li class="reveal"><h3>Design</h3><p>Prototype key flows early and plan an architecture that fits the product.</p></li>
+      <li class="reveal"><h3>Build</h3><p>Ship in small, reviewed, tested steps so progress is always visible.</p></li>
+      <li class="reveal"><h3>Refine</h3><p>Release, measure, listen to feedback and polish what matters most.</p></li>
+    </ol>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="contact reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Have an app idea? <span class="grad-text">Let’s talk.</span></h2>
+      <p>Whether it’s a new product, an app that needs care, or a role on your team, I’d love to hear from you.</p>
+      <a class="email" href="mailto:amirhoseinmrn1@gmail.com">amirhoseinmrn1@gmail.com</a>
+      <div class="actions">
+        <a class="btn primary" href="mailto:amirhoseinmrn1@gmail.com?subject=Hello%20Amirhosein">Send an email</a>
+        <a class="btn telegram" href="https://t.me/amirhoseinmrn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.3l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.4 2.8c.9-.3 1.7.2 1.5 1.5z"/></svg>Telegram</a>
+        <a class="btn li" href="https://linkedin.com/in/amirhoseinmrn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.600h.05c.53-1 1.83-1.9 3.75-1.9 4 0 4.9 2.45 4.9 5.9V21h-4v-5c0-1.4 0-3.200-2-3.200s-2.350 1.500-2.350 3.100V21H9.5z"/></svg>LinkedIn</a>
+        <button class="btn" type="button" id="copy" aria-live="polite">Copy address</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© <span id="year">2026</span> Amirhosein Memarian</span>
+  <span class="socials"><a href="mailto:amirhoseinmrn1@gmail.com">Email</a><a href="https://t.me/amirhoseinmrn" target="_blank" rel="noopener">Telegram</a><a href="https://linkedin.com/in/amirhoseinmrn" target="_blank" rel="noopener">LinkedIn</a></span>
+</footer>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const make = (tag, className, text) => {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text) el.textContent = text;
+  return el;
+};
+
+/* seamless marquee: duplicate the list once */
+const copyList = $('#track ul').cloneNode(true);
+copyList.setAttribute('aria-hidden', 'true');
+$('#track').append(copyList);
+
+/* scroll reveal with a small stagger */
+const reveal = new IntersectionObserver(entries => {
+  entries.filter(e => e.isIntersecting).forEach((e, i) => {
+    setTimeout(() => e.target.classList.add('in'), i * 90);
+    reveal.unobserve(e.target);
+  });
+}, { threshold: .12 });
+$$('.reveal').forEach(el => reveal.observe(el));
+
+/* highlight the current section in the nav */
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    const link = $(`.links a[href="#${e.target.id}"]`);
+    if (link) link.classList.toggle('active', e.isIntersecting);
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+$$('section[id]').forEach(s => spy.observe(s));
+
+/* card spotlight */
+$$('.card').forEach(card => card.addEventListener('pointermove', e => {
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--x', `${e.clientX - r.left}px`);
+  card.style.setProperty('--y', `${e.clientY - r.top}px`);
+}));
+
+/* phone tilt on desktop */
+if (!calm && matchMedia('(pointer: fine)').matches) {
+  const phone = $('#phone');
+  addEventListener('pointermove', e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    phone.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 8}deg)`;
+  });
+}
+
+/* typing Swift snippet: [text, colour class] */
+const snippet = [
+  ['struct ','k'],['Developer','t'],[': '],['View','t'],[' {\n'],
+  ['  let ','k'],['name = '],['"Amir"','s'],['\n\n'],
+  ['  var ','k'],['body: '],['some ','k'],['View','t'],[' {\n'],
+  ['    VStack','t'],[' {\n'],
+  ['      Text','t'],['(name)\n'],
+  ['      Text','t'],['('],['"Senior iOS"','s'],[')\n'],
+  ['    }\n  }\n}']
+];
+const code = $('#code');
+const caret = make('span', 'caret');
+code.append(caret);
+if (calm) {
+  snippet.forEach(([text, cls]) => caret.before(make('span', cls, text)));
+} else {
+  let part = 0, char = 0, span;
+  (function type() {
+    if (part === snippet.length) {
+      return setTimeout(() => { code.replaceChildren(caret); part = char = 0; type(); }, 4000);
+    }
+    const [text, cls] = snippet[part];
+    if (char === 0) { span = make('span', cls); caret.before(span); }
+    span.textContent += text[char++];
+    if (char === text.length) { part++; char = 0; }
+    setTimeout(type, 38);
+  })();
+}
+
+$('#copy').addEventListener('click', async e => {
+  const button = e.currentTarget;
+  try {
+    await navigator.clipboard.writeText('amirhoseinmrn1@gmail.com');
+    button.textContent = 'Copied ✓';
+  } catch {
+    button.textContent = 'Select the address above';
+  }
+  setTimeout(() => button.textContent = 'Copy address', 2200);
+});
+
+$('#year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
